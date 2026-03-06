@@ -22,7 +22,7 @@ public class FileController {
     @Autowired
     private FileRepository repository;
 
-    // ✅ UPLOAD API
+
     @PostMapping("/upload")
     public String uploadFile(@RequestParam("file") MultipartFile file) throws IOException {
 
@@ -45,7 +45,6 @@ public class FileController {
         return "✅ File uploaded. Your secret key: " + key;
     }
 
-    // ✅ DOWNLOAD API
     @GetMapping("/download/{key}")
     public ResponseEntity<Resource> downloadFile(@PathVariable String key) throws Exception {
 
